@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les 5 Preguntes "Trampa" de l'Eros</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080810;
+  --s1:#0f0f1c;
+  --s2:#141428;
+  --bdr:#1f1f38;
+  --acc:#c084fc;
+  --acc2:#f43f5e;
+  --grn:#34d399;
+  --gold:#fbbf24;
+  --txt:#ccc8e0;
+  --dim:#4a4a6a;
+  --wht:#f0eeff;
+  --glow-acc:0 0 22px rgba(192,132,252,.35);
+  --glow-grn:0 0 22px rgba(52,211,153,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'JetBrains Mono',monospace;
+  min-height:100vh;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 0%,rgba(192,132,252,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%,rgba(244,63,94,.05) 0%,transparent 60%);
+}
+
+.scan{position:fixed;left:0;right:0;height:2px;background:linear-gradient(transparent,rgba(192,132,252,.06),transparent);pointer-events:none;z-index:998;animation:scanline 8s linear infinite}
+@keyframes scanline{0%{top:-4%}100%{top:104%}}
+
+.ptcl{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
+.p{position:absolute;border-radius:50%;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(700deg);opacity:0}}
+
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:36px 20px 80px}
+
+/* ── HEADER ── */
+.hdr{text-align:center;margin-bottom:50px;animation:fadeDown .8s ease}
+.hdr-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--acc);
+  margin-bottom:16px;padding:5px 14px;
+  border:1px solid rgba(192,132,252,.2);border-radius:20px;
+  background:rgba(192,132,252,.05);
+}
+.hdr h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(30px,7vw,56px);color:var(--wht);
+  line-height:1.05;letter-spacing:-2px;
+}
+.hdr h1 span{
+  background:linear-gradient(135deg,var(--acc),#e879f9);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hdr-desc{margin-top:12px;font-size:12px;color:var(--dim);letter-spacing:1px;line-height:1.8}
+
+/* ── HOW IT WORKS ── */
+.how-box{
+  background:rgba(192,132,252,.04);
+  border:1px solid rgba(192,132,252,.15);
+  border-radius:12px;padding:16px 20px;
+  margin-bottom:36px;font-size:11px;color:var(--dim);line-height:1.9;
+}
+.how-box strong{color:var(--acc)}
+
+/* ── PROGRESS ── */
+.prog-wrap{
+  background:var(--s1);border:1px solid var(--bdr);
+  border-radius:12px;padding:16px 22px;
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:40px;
+}
+.prog-label{font-size:10px;color:var(--dim);letter-spacing:3px;white-space:nowrap}
+.prog-track{flex:1;height:6px;background:var(--bdr);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--acc),#e879f9);transition:width .6s cubic-bezier(.4,0,.2,1);width:0%;box-shadow:0 0 10px rgba(192,132,252,.4)}
+.prog-count{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--acc);white-space:nowrap}
+
+/* ── CARD ── */
+.card{
+  background:var(--s1);
+  border:1px solid var(--bdr);
+  border-radius:16px;
+  padding:30px;
+  margin-bottom:14px;
+  position:relative;
+  transition:border-color .4s,opacity .4s,transform .4s,box-shadow .4s;
+  animation:fadeUp .5s ease both;
+  overflow:hidden;
+}
+.card::after{
+  content:'';position:absolute;inset:0;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.015) 0%,transparent 50%);
+  pointer-events:none;
+}
+.card.active{border-color:rgba(192,132,252,.35);box-shadow:0 0 40px rgba(192,132,252,.08)}
+.card.active .card-line{background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:1}
+.card.solved{border-color:rgba(52,211,153,.3);box-shadow:0 0 30px rgba(52,211,153,.06)}
+.card.solved .card-line{background:linear-gradient(90deg,transparent,var(--grn),transparent);opacity:1}
+.card.locked{opacity:.3;pointer-events:none;transform:scale(.99)}
+
+.card-line{position:absolute;top:0;left:0;right:0;height:1px;opacity:0;transition:opacity .4s}
+
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.c-num{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:3px;color:var(--acc);
+  border:1px solid rgba(192,132,252,.25);border-radius:6px;
+  padding:4px 10px;background:rgba(192,132,252,.05);
+  white-space:nowrap;
+}
+.c-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--wht)}
+.c-status{margin-left:auto;font-size:22px;transition:all .3s}
+
+.c-body{font-size:13px;line-height:1.9;color:var(--txt);margin-bottom:22px}
+.c-body strong{color:var(--gold);font-weight:700}
+.c-body em{color:var(--dim);font-style:normal;font-size:11px}
+
+/* ── OPTIONS ── */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+@media(max-width:500px){.opts{grid-template-columns:1fr}}
+
+.opt{
+  display:flex;align-items:flex-start;gap:10px;
+  background:rgba(255,255,255,.02);
+  border:1px solid var(--bdr);
+  border-radius:10px;padding:11px 14px;
+  cursor:pointer;transition:all .18s;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:var(--txt);line-height:1.55;text-align:left;
+}
+.opt:hover{border-color:rgba(192,132,252,.4);background:rgba(192,132,252,.07);color:var(--wht)}
+.opt.selected{border-color:var(--acc);background:rgba(192,132,252,.12);color:var(--acc)}
+.opt.correct{border-color:var(--grn)!important;background:rgba(52,211,153,.1)!important;color:var(--grn)!important;pointer-events:none}
+.opt.wrong-sel{border-color:var(--acc2)!important;background:rgba(244,63,94,.1)!important;color:var(--acc2)!important;animation:shake .4s ease}
+.opt.disabled{pointer-events:none;opacity:.45}
+.opt.disabled.correct,.opt.disabled.selected.correct{opacity:1}
+
+.opt-key{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:14px;
+  color:var(--dim);min-width:16px;transition:color .18s;flex-shrink:0;
+}
+.opt:hover .opt-key{color:var(--acc)}
+.opt.selected .opt-key{color:var(--acc)}
+.opt.correct .opt-key{color:var(--grn)}
+.opt.wrong-sel .opt-key{color:var(--acc2)}
+
+/* ── BTN ── */
+.row-bottom{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-check{
+  background:transparent;
+  border:1px solid rgba(192,132,252,.4);
+  color:var(--acc);
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:10px;letter-spacing:3px;
+  padding:9px 22px;border-radius:8px;cursor:pointer;
+  text-transform:uppercase;transition:all .2s;
+}
+.btn-check:hover:not(:disabled){background:var(--acc);color:#000;box-shadow:var(--glow-acc)}
+.btn-check:disabled{opacity:.3;pointer-events:none}
+
+.hint-btn{
+  background:none;border:none;color:var(--dim);
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  cursor:pointer;text-decoration:underline;letter-spacing:1px;transition:color .2s;
+}
+.hint-btn:hover{color:var(--txt)}
+.hint-box{
+  display:none;margin-top:10px;font-size:11px;color:#c8a84b;
+  padding:9px 14px;background:rgba(251,191,36,.04);
+  border-left:2px solid rgba(251,191,36,.5);
+  border-radius:0 6px 6px 0;line-height:1.75;animation:fadeIn .3s ease;
+}
+.fb{margin-top:10px;font-size:11px;letter-spacing:1px;min-height:16px;transition:all .3s}
+.fb.ok{color:var(--grn)}
+.fb.err{color:var(--acc2)}
+
+/* ── LETTER REVEAL ── */
+.letter-reveal{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:12px;padding:10px 16px;
+  background:rgba(52,211,153,.06);
+  border:1px solid rgba(52,211,153,.25);
+  border-radius:10px;animation:popIn .3s ease;
+}
+.letter-big{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:28px;
+  color:var(--grn);text-shadow:0 0 20px rgba(52,211,153,.6);
+  animation:letterPop .4s cubic-bezier(.34,1.56,.64,1);
+}
+.letter-desc{font-size:11px;color:var(--dim);letter-spacing:1px}
+
+/* Grid SVG */
+.sq-wrap{
+  background:rgba(0,0,0,.3);border:1px solid var(--bdr);
+  border-radius:10px;padding:16px;
+  display:inline-flex;flex-direction:column;align-items:center;
+  margin:12px 0 20px;gap:8px;
+}
+.sq-caption{font-size:10px;color:var(--dim);letter-spacing:1px}
+
+/* ── Math Heroes image ── */
+.puzzle-img-wrap{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--bdr);border-radius:10px;
+  padding:18px;display:inline-block;margin:12px 0 20px;
+}
+.puzzle-img-wrap img{
+  max-width:220px;width:100%;
+  border-radius:4px;display:block;
+}
+
+/* ── SEPARATOR ── */
+hr.sep{border:none;border-top:1px solid var(--bdr);margin:32px 0}
+
+/* ══════════════ KEYPAD ══════════════ */
+#kp-section{display:none;animation:fadeUp .6s ease}
+.kp-outer{
+  background:var(--s1);border:1px solid rgba(192,132,252,.2);
+  border-radius:16px;padding:40px 30px;text-align:center;position:relative;overflow:hidden;
+}
+.kp-outer::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% -10%,rgba(192,132,252,.1) 0%,transparent 60%);
+  pointer-events:none;
+}
+.kp-eyebrow{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.kp-sub{font-size:12px;color:var(--dim);letter-spacing:1px;margin-bottom:28px;line-height:1.8}
+.lock-ico{font-size:48px;margin-bottom:22px;transition:all .5s;filter:drop-shadow(0 0 12px rgba(192,132,252,.4))}
+.lock-ico.open{filter:drop-shadow(0 0 16px rgba(52,211,153,.7))}
+
+/* Scrambled letters display */
+.scramble-section{margin-bottom:28px}
+.scramble-label{font-size:10px;color:var(--dim);letter-spacing:3px;margin-bottom:12px;text-transform:uppercase}
+.scramble-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.sc-chip{
+  width:52px;height:52px;
+  border:2px solid rgba(192,132,252,.3);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:24px;
+  color:var(--dim);background:rgba(0,0,0,.3);
+  transition:all .4s;
+}
+.sc-chip.revealed{
+  border-color:var(--acc);color:var(--acc);
+  background:rgba(192,132,252,.1);
+  box-shadow:0 0 14px rgba(192,132,252,.3);
+  animation:popIn .3s ease;
+}
+.scramble-hint{font-size:10px;color:var(--dim);letter-spacing:1px;font-style:italic}
+
+.kp-disp{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.ds{
+  width:50px;height:62px;border:2px solid var(--dim);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:26px;
+  color:var(--acc);background:rgba(0,0,0,.4);transition:all .3s;
+}
+.ds.filled{border-color:var(--acc);box-shadow:0 0 16px rgba(192,132,252,.3);animation:popIn .15s ease}
+.ds.err{border-color:var(--acc2)!important;box-shadow:0 0 16px rgba(244,63,94,.3)!important;color:var(--acc2)!important}
+.ds.win{border-color:var(--grn)!important;box-shadow:0 0 16px rgba(52,211,153,.4)!important;color:var(--grn)!important}
+
+/* Attempts counter */
+.attempts-bar{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-bottom:18px;font-size:10px;color:var(--dim);letter-spacing:2px;
+}
+.att-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--bdr);border:1px solid var(--dim);transition:all .3s;
+}
+.att-dot.used{background:var(--acc2);border-color:var(--acc2);box-shadow:0 0 8px rgba(244,63,94,.4)}
+
+/* BLOCKED state */
+.blocked-msg{
+  display:none;
+  background:rgba(244,63,94,.08);
+  border:1px solid rgba(244,63,94,.3);
+  border-radius:10px;padding:18px 20px;
+  margin-bottom:18px;
+  font-size:12px;color:var(--acc2);line-height:1.8;
+  animation:shake .4s ease;
+}
+.blocked-msg strong{display:block;font-size:14px;letter-spacing:2px;margin-bottom:6px}
+
+.restart-btn{
+  display:none;
+  background:transparent;
+  border:1px solid rgba(244,63,94,.4);
+  color:var(--acc2);
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:10px;letter-spacing:3px;
+  padding:10px 24px;border-radius:8px;cursor:pointer;
+  text-transform:uppercase;transition:all .2s;
+  margin-top:12px;
+}
+.restart-btn:hover{background:rgba(244,63,94,.15);box-shadow:0 0 20px rgba(244,63,94,.2)}
+
+.kp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:0 auto 8px}
+.kp-key{
+  background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:10px;
+  height:54px;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:18px;
+  color:var(--txt);cursor:pointer;transition:all .15s;
+  user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.kp-key:hover{background:rgba(192,132,252,.1);border-color:var(--acc);color:var(--acc)}
+.kp-key:active{transform:scale(.91);background:rgba(192,132,252,.2)}
+.kp-key.del{font-size:13px;letter-spacing:1px;color:var(--acc2);border-color:rgba(244,63,94,.2)}
+.kp-key.del:hover{background:rgba(244,63,94,.1);border-color:var(--acc2)}
+.kp-key.disabled-key{opacity:.3;pointer-events:none}
+.kp-fb{
+  margin-top:18px;font-family:'Syne',sans-serif;font-weight:700;
+  font-size:12px;letter-spacing:3px;min-height:20px;transition:all .3s;
+}
+.kp-fb.err{color:var(--acc2);animation:shake .4s ease}
+.kp-fb.ok{color:var(--grn)}
+
+.code-chips{
+  display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+  margin-top:18px;
+}
+.chip{
+  padding:4px 12px;border-radius:20px;font-family:'Syne',sans-serif;
+  font-weight:700;font-size:12px;letter-spacing:2px;
+  border:1px solid var(--bdr);color:var(--dim);
+  transition:all .4s;
+}
+.chip.lit{border-color:var(--acc);color:var(--acc);background:rgba(192,132,252,.1);box-shadow:0 0 10px rgba(192,132,252,.2)}
+
+/* ══════════════ SUCCESS ══════════════ */
+#win-screen{display:none;animation:zoomIn .65s cubic-bezier(.34,1.56,.64,1)}
+.win-outer{
+  background:var(--s1);border:1px solid rgba(52,211,153,.3);
+  border-radius:16px;padding:56px 30px;text-align:center;position:relative;overflow:hidden;
+}
+.win-outer::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 20%,rgba(52,211,153,.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+.trophy{font-size:72px;margin-bottom:22px;animation:bounce .9s ease infinite alternate}
+.win-title{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(22px,5vw,38px);
+  background:linear-gradient(135deg,var(--grn),#059669);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:2px;margin-bottom:14px;
+}
+.win-msg{font-size:13px;line-height:1.95;color:var(--txt);max-width:520px;margin:0 auto 34px}
+.win-msg strong{color:var(--acc)}
+.win-btn{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--grn),#059669);
+  border:none;border-radius:10px;padding:15px 36px;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:12px;
+  letter-spacing:2px;color:#000;cursor:pointer;text-decoration:none;
+  text-transform:uppercase;box-shadow:0 0 30px rgba(52,211,153,.25);transition:all .2s;
+}
+.win-btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(52,211,153,.4)}
+.win-note{margin-top:16px;font-size:11px;color:var(--dim);letter-spacing:1px}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes popIn{from{transform:scale(1.35);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+@keyframes letterPop{0%{transform:scale(0) rotate(-20deg);opacity:0}60%{transform:scale(1.3) rotate(5deg)}100%{transform:scale(1) rotate(0deg);opacity:1}}
+</style>
+</head>
+<body>
+<div class="scan"></div>
+<div class="ptcl" id="ptcl"></div>
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div><span class="hdr-eyebrow">⬡ Sistema de seguretat · Eros Labs ⬡</span></div>
+  <h1>Les 5 Preguntes<br><span>"Trampa" de l'Eros</span></h1>
+  <p class="hdr-desc">Resol els cinc enigmes · Obté el codi · Desbloqueja el candau<br>Molt pocs ho han aconseguit fins ara</p>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-box">
+  🔑 <strong>Com funciona:</strong> Cada resposta correcta té un número. Converteix aquest número en una lletra seguint la taula de conversió que apareixerà. Obtindràs <strong>5 lletres desordenades</strong> que formen una paraula secreta. Ordena-les i introdueix-les al teclat final.<br>
+  ⚠️ <strong>Atenció:</strong> Al teclat final tens <strong>màxim 3 intents</strong>. Si esgotes els intents, hauràs de tornar a respondre les preguntes des del principi.
+</div>
+
+<!-- PROGRESS -->
+<div class="prog-wrap">
+  <span class="prog-label">PROGRÉS</span>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  <span class="prog-count" id="prog-count">0 / 5</span>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- REPTE 1: Les Dues Monedes         -->
+<!-- ══════════════════════════════════ -->
+<div class="card active" id="card0" style="animation-delay:.05s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 01</div>
+    <div class="c-title">Les Dues Monedes</div>
+    <div class="c-status" id="ico0">🔓</div>
+  </div>
+  <div class="c-body">
+    Tinc dues monedes que juntes sumen <strong>30 cèntims</strong>.<br>
+    Una d'elles <strong>no és de 10 cèntims</strong>.<br><br>
+    Quines són les dues monedes?<br><br>
+    <em>📌 Recorda el número de la resposta correcta i consulta la taula de conversió</em>
+  </div>
+  <div class="opts" id="opts0">
+    <button class="opt" onclick="sel(0,0)"><span class="opt-key">1</span>Dues monedes de 15 cèntims</button>
+    <button class="opt" onclick="sel(0,1)"><span class="opt-key">2</span>Una de 10c i una de 5c</button>
+    <button class="opt" onclick="sel(0,2)"><span class="opt-key">3</span>Una de 25c i una de 5c</button>
+    <button class="opt" onclick="sel(0,3)"><span class="opt-key">4</span>Dues de 10c i una de 5c</button>
+    <button class="opt" onclick="sel(0,4)"><span class="opt-key">5</span>Una de 20c i una de 10c</button>
+    <button class="opt" onclick="sel(0,5)"><span class="opt-key">6</span>Una de 20c i una de 15c</button>
+    <button class="opt" onclick="sel(0,6)"><span class="opt-key">7</span>Tres monedes de 10c</button>
+    <button class="opt" onclick="sel(0,7)"><span class="opt-key">8</span>Cap combinació és possible</button>
+  </div>
+  <!-- Conversion table R1 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió R1:</strong><br>
+    1→A &nbsp;|&nbsp; 2→B &nbsp;|&nbsp; 3→C &nbsp;|&nbsp; 4→D &nbsp;|&nbsp; 5→T &nbsp;|&nbsp; 6→F &nbsp;|&nbsp; 7→G &nbsp;|&nbsp; 8→H
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn0" onclick="check(0)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(0)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h0">Llegeix molt bé: una NO és de 10c. Però... i l'altra? 🤔</div>
+  <div class="fb" id="fb0"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- REPTE 2: L'Alçada dels Fulls      -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card1" style="animation-delay:.1s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 02</div>
+    <div class="c-title">L'Alçada dels Fulls</div>
+    <div class="c-status" id="ico1">🔒</div>
+  </div>
+  <div class="c-body">
+    Agafa <strong>50 fulls</strong> de paper i mesura l'alçada de la pila.<br>
+    A partir d'aquella mesura (aproximada), calcula quants fulls farien falta per arribar a <strong>1 metre</strong> d'alçada.<br><br>
+    <em>⚠️ Necessitaràs fer la mesura tu mateix/a amb una regla</em>
+  </div>
+  <div class="opts" id="opts1">
+    <button class="opt" onclick="sel(1,0)"><span class="opt-key">1</span>~500 fulls</button>
+    <button class="opt" onclick="sel(1,1)"><span class="opt-key">2</span>~2.000 fulls</button>
+    <button class="opt" onclick="sel(1,2)"><span class="opt-key">3</span>~250 fulls</button>
+    <button class="opt" onclick="sel(1,3)"><span class="opt-key">4</span>~5.000 fulls</button>
+    <button class="opt" onclick="sel(1,4)"><span class="opt-key">5</span>~10.000 fulls</button>
+    <button class="opt" onclick="sel(1,5)"><span class="opt-key">6</span>~750 fulls</button>
+    <button class="opt" onclick="sel(1,6)"><span class="opt-key">7</span>~1.000 fulls</button>
+    <button class="opt" onclick="sel(1,7)"><span class="opt-key">8</span>~1.500 fulls</button>
+  </div>
+  <!-- Conversion table R2 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió R2:</strong><br>
+    1→A &nbsp;|&nbsp; 2→B &nbsp;|&nbsp; 3→C &nbsp;|&nbsp; 4→D &nbsp;|&nbsp; 5→E &nbsp;|&nbsp; 6→F &nbsp;|&nbsp; 7→G &nbsp;|&nbsp; 8→H
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn1" onclick="check(1)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(1)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h1">Calcula el gruix d'un sol full a partir de la mesura de 50. Després: 1 metre = 1000mm. Quants fulls caben?</div>
+  <div class="fb" id="fb1"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- REPTE 3: Cobreix les Taules       -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card2" style="animation-delay:.15s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 03</div>
+    <div class="c-title">Cobreix les Taules</div>
+    <div class="c-status" id="ico2">🔒</div>
+  </div>
+  <div class="c-body">
+    Mesura un full blanc <strong>DIN-A4</strong> i calcula la seva àrea.<br>
+    Compta quants alumnes hi ha a l'optativa de 2on i mesura les dimensions d'una taula.<br><br>
+    <strong>Quants fulls blancs DIN-A4 farien falta per cobrir la superfície de totes les taules dels alumnes?</strong><br><br>
+    <em>⚠️ Necessitaràs fer les mesures i el recompte tu mateix/a</em>
+  </div>
+  <div class="opts" id="opts2">
+    <button class="opt" onclick="sel(2,0)"><span class="opt-key">1</span>48 fulls</button>
+    <button class="opt" onclick="sel(2,1)"><span class="opt-key">2</span>84 fulls</button>
+    <button class="opt" onclick="sel(2,2)"><span class="opt-key">3</span>24 fulls</button>
+    <button class="opt" onclick="sel(2,3)"><span class="opt-key">4</span>120 fulls</button>
+    <button class="opt" onclick="sel(2,4)"><span class="opt-key">5</span>804 fulls</button>
+    <button class="opt" onclick="sel(2,5)"><span class="opt-key">6</span>36 fulls</button>
+    <button class="opt" onclick="sel(2,6)"><span class="opt-key">7</span>96 fulls</button>
+    <button class="opt" onclick="sel(2,7)"><span class="opt-key">8</span>42 fulls</button>
+  </div>
+  <!-- Conversion table R3 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió R3:</strong><br>
+    1→A &nbsp;|&nbsp; 2→R &nbsp;|&nbsp; 3→C &nbsp;|&nbsp; 4→D &nbsp;|&nbsp; 5→E &nbsp;|&nbsp; 6→F &nbsp;|&nbsp; 7→G &nbsp;|&nbsp; 8→H
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn2" onclick="check(2)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(2)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h2">Àrea total = nombre d'alumnes × àrea d'una taula. Divideix entre l'àrea del full i arrodoneix cap amunt.</div>
+  <div class="fb" id="fb2"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- REPTE 4: Math Heroes              -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card3" style="animation-delay:.2s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 04</div>
+    <div class="c-title">Math Heroes</div>
+    <div class="c-status" id="ico3">🔒</div>
+  </div>
+  <div class="c-body">
+    Resol el trencaclosques matemàtic de la imatge i troba el valor del signe d'interrogació.<br><br>
+    <strong>🕷️ + 🛡️ + 🦄 = ??</strong>
+  </div>
+  <div class="puzzle-img-wrap">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='310'%3E%3Crect width='220' height='310' fill='%23f8f9ff' rx='8'/%3E%3Ctext x='110' y='34' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='15' font-weight='900' fill='%23c00'%3EMATH%3C/text%3E%3Ctext x='110' y='58' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='22' font-weight='900' fill='%23222'%3EHEROES%3C/text%3E%3Cline x1='20' y1='66' x2='200' y2='66' stroke='%23ddd' stroke-width='1'/%3E%3Ctext x='30' y='102' font-size='26'%3E%F0%9F%95%B7%EF%B8%8F%3C/text%3E%3Ctext x='70' y='104' font-family='Arial' font-size='20' fill='%23555'%3E+%3C/text%3E%3Ctext x='86' y='102' font-size='26'%3E%F0%9F%95%B7%EF%B8%8F%3C/text%3E%3Ctext x='126' y='104' font-family='Arial' font-size='20' fill='%23555'%3E=%3C/text%3E%3Ctext x='150' y='104' font-family='Arial Black' font-size='20' font-weight='900' fill='%23222'%3E32%3C/text%3E%3Ctext x='14' y='145' font-size='24'%3E%F0%9F%A6%B8%3C/text%3E%3Ctext x='56' y='147' font-family='Arial' font-size='20' fill='%23555'%3E+%3C/text%3E%3Ctext x='70' y='145' font-size='24'%3E%F0%9F%A6%B8%3C/text%3E%3Ctext x='110' y='147' font-family='Arial' font-size='20' fill='%23555'%3E%E2%88%92%3C/text%3E%3Ctext x='124' y='145' font-size='24'%3E%F0%9F%95%B7%EF%B8%8F%3C/text%3E%3Ctext x='158' y='147' font-family='Arial' font-size='20' fill='%23555'%3E=%3C/text%3E%3Ctext x='174' y='147' font-family='Arial Black' font-size='20' font-weight='900' fill='%23222'%3E4%3C/text%3E%3Ctext x='14' y='192' font-size='24'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3Ctext x='52' y='194' font-family='Arial' font-size='20' fill='%23555'%3E+%3C/text%3E%3Ctext x='66' y='192' font-size='24'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3Ctext x='104' y='194' font-family='Arial' font-size='20' fill='%23555'%3E=%3C/text%3E%3Ctext x='124' y='194' font-family='Arial Black' font-size='20' font-weight='900' fill='%23222'%3E6%3C/text%3E%3Ctext x='14' y='237' font-size='22'%3E%F0%9F%A6%84%3C/text%3E%3Ctext x='50' y='239' font-family='Arial' font-size='20' fill='%23555'%3E+%3C/text%3E%3Ctext x='64' y='237' font-size='22'%3E%F0%9F%A6%84%3C/text%3E%3Ctext x='98' y='239' font-family='Arial' font-size='20' fill='%23555'%3E+%3C/text%3E%3Ctext x='112' y='237' font-size='22'%3E%F0%9F%A6%B8%3C/text%3E%3Ctext x='148' y='239' font-family='Arial' font-size='20' fill='%23555'%3E=%3C/text%3E%3Ctext x='164' y='239' font-family='Arial Black' font-size='20' font-weight='900' fill='%23222'%3E12%3C/text%3E%3Cline x1='20' y1='252' x2='200' y2='252' stroke='%23ddd' stroke-width='1'/%3E%3Ctext x='14' y='284' font-size='24'%3E%F0%9F%95%B7%EF%B8%8F%3C/text%3E%3Ctext x='52' y='286' font-family='Arial' font-size='20' fill='%23555'%3E+%3C/text%3E%3Ctext x='66' y='284' font-size='24'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3Ctext x='104' y='286' font-family='Arial' font-size='20' fill='%23555'%3E+%3C/text%3E%3Ctext x='118' y='284' font-size='22'%3E%F0%9F%A6%84%3C/text%3E%3Ctext x='154' y='286' font-family='Arial' font-size='20' fill='%23555'%3E=%3C/text%3E%3Ctext x='170' y='286' font-family='Arial Black' font-size='22' font-weight='900' fill='%23e00'%3E??%3C/text%3E%3C/svg%3E" alt="Math Heroes puzzle">
+  </div>
+  <div class="opts" id="opts3">
+    <button class="opt" onclick="sel(3,0)"><span class="opt-key">1</span>15</button>
+    <button class="opt" onclick="sel(3,1)"><span class="opt-key">2</span>18</button>
+    <button class="opt" onclick="sel(3,2)"><span class="opt-key">3</span>22</button>
+    <button class="opt" onclick="sel(3,3)"><span class="opt-key">4</span>20</button>
+    <button class="opt" onclick="sel(3,4)"><span class="opt-key">5</span>25</button>
+    <button class="opt" onclick="sel(3,5)"><span class="opt-key">6</span>28</button>
+    <button class="opt" onclick="sel(3,6)"><span class="opt-key">7</span>16</button>
+    <button class="opt" onclick="sel(3,7)"><span class="opt-key">8</span>30</button>
+  </div>
+  <!-- Conversion table R4 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió R4:</strong><br>
+    1→A &nbsp;|&nbsp; 2→B &nbsp;|&nbsp; 3→C &nbsp;|&nbsp; 4→E &nbsp;|&nbsp; 5→F &nbsp;|&nbsp; 6→G &nbsp;|&nbsp; 7→H &nbsp;|&nbsp; 8→I
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn3" onclick="check(3)" disabled>VERIFICAR</button>
+  </div>
+  <div class="hint-box" id="h3"></div>
+  <div class="fb" id="fb3"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- REPTE 5: El Compte dels Quadrats  -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card4" style="animation-delay:.25s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 05</div>
+    <div class="c-title">El Compte dels Quadrats</div>
+    <div class="c-status" id="ico4">🔒</div>
+  </div>
+  <div class="c-body">
+    Quants quadrats veus en aquesta imatge?<br>
+    <em>(Compta tots els quadrats de totes les mides possibles)</em>
+  </div>
+  <div class="sq-wrap">
+    <svg width="176" height="176" viewBox="0 0 176 176" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="3" width="170" height="170" fill="none" stroke="#c084fc" stroke-width="2.5" rx="1"/>
+      <line x1="45.5" y1="3" x2="45.5" y2="173" stroke="rgba(192,132,252,.4)" stroke-width="1.5"/>
+      <line x1="88" y1="3" x2="88" y2="173" stroke="rgba(192,132,252,.4)" stroke-width="1.5"/>
+      <line x1="130.5" y1="3" x2="130.5" y2="173" stroke="rgba(192,132,252,.4)" stroke-width="1.5"/>
+      <line x1="3" y1="45.5" x2="173" y2="45.5" stroke="rgba(192,132,252,.4)" stroke-width="1.5"/>
+      <line x1="3" y1="88" x2="173" y2="88" stroke="rgba(192,132,252,.4)" stroke-width="1.5"/>
+      <line x1="3" y1="130.5" x2="173" y2="130.5" stroke="rgba(192,132,252,.4)" stroke-width="1.5"/>
+      <circle cx="3" cy="3" r="3" fill="#c084fc"/><circle cx="173" cy="3" r="3" fill="#c084fc"/>
+      <circle cx="3" cy="173" r="3" fill="#c084fc"/><circle cx="173" cy="173" r="3" fill="#c084fc"/>
+    </svg>
+    <div class="sq-caption">Grid 4×4 · totes les mides compten</div>
+  </div>
+  <div class="opts" id="opts4">
+    <button class="opt" onclick="sel(4,0)"><span class="opt-key">1</span>16 quadrats</button>
+    <button class="opt" onclick="sel(4,1)"><span class="opt-key">2</span>17 quadrats</button>
+    <button class="opt" onclick="sel(4,2)"><span class="opt-key">3</span>20 quadrats</button>
+    <button class="opt" onclick="sel(4,3)"><span class="opt-key">4</span>24 quadrats</button>
+    <button class="opt" onclick="sel(4,4)"><span class="opt-key">5</span>29 quadrats</button>
+    <button class="opt" onclick="sel(4,5)"><span class="opt-key">6</span>30 quadrats</button>
+    <button class="opt" onclick="sel(4,6)"><span class="opt-key">7</span>36 quadrats</button>
+    <button class="opt" onclick="sel(4,7)"><span class="opt-key">8</span>32 quadrats</button>
+  </div>
+  <!-- Conversion table R5 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió R5:</strong><br>
+    1→A &nbsp;|&nbsp; 2→B &nbsp;|&nbsp; 3→C &nbsp;|&nbsp; 4→D &nbsp;|&nbsp; 5→P &nbsp;|&nbsp; 6→Q &nbsp;|&nbsp; 7→R &nbsp;|&nbsp; 8→S
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn4" onclick="check(4)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(4)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h4">Compta per mides separades: 1×1 (16), 2×2 (9), 3×3 (4) i 4×4 (1). Suma-les totes.</div>
+  <div class="fb" id="fb4"></div>
+</div>
+
+<hr class="sep">
+
+<!-- ══════════════════════════════════ -->
+<!-- CANDAU / KEYPAD                   -->
+<!-- ══════════════════════════════════ -->
+<div id="kp-section">
+  <div class="kp-outer">
+    <div class="kp-eyebrow">⬡ ACCÉS RESTRINGIT ⬡</div>
+    <div class="kp-sub">Introdueix la paraula secreta de 5 lletres per desbloquejar el candau.</div>
+    <div class="lock-ico" id="lock-ico">🔒</div>
+
+    <!-- Attempts indicator -->
+    <div class="attempts-bar" id="attempts-bar">
+      <span>INTENTS:</span>
+      <div class="att-dot" id="dot0"></div>
+      <div class="att-dot" id="dot1"></div>
+      <div class="att-dot" id="dot2"></div>
+    </div>
+
+    <!-- Blocked message -->
+    <div class="blocked-msg" id="blocked-msg">
+      <strong>🔴 CANDAU BLOQUEJAT</strong>
+      Has esgotat els 3 intents. Per seguretat, el sistema s'ha bloquejat.<br>
+      Hauràs de tornar a respondre totes les preguntes des del principi per a intentar de nou el codi d'accés.
+    </div>
+
+    <div class="kp-disp" id="kp-disp">
+      <div class="ds" id="ds0">_</div>
+      <div class="ds" id="ds1">_</div>
+      <div class="ds" id="ds2">_</div>
+      <div class="ds" id="ds3">_</div>
+      <div class="ds" id="ds4">_</div>
+    </div>
+
+    <div class="kp-grid" id="kp-grid">
+      <div class="kp-key" onclick="kpP('M')">M</div>
+      <div class="kp-key" onclick="kpP('R')">R</div>
+      <div class="kp-key" onclick="kpP('S')">S</div>
+      <div class="kp-key" onclick="kpP('A')">A</div>
+      <div class="kp-key" onclick="kpP('L')">L</div>
+      <div class="kp-key" onclick="kpP('E')">E</div>
+      <div class="kp-key" onclick="kpP('N')">N</div>
+      <div class="kp-key" onclick="kpP('O')">O</div>
+      <div class="kp-key" onclick="kpP('P')">P</div>
+      <div class="kp-key" onclick="kpP('I')">I</div>
+      <div class="kp-key" onclick="kpP('T')">T</div>
+      <div class="kp-key" onclick="kpP('C')">C</div>
+      <div class="kp-key" onclick="kpP('U')">U</div>
+      <div class="kp-key" onclick="kpP('D')">D</div>
+      <div class="kp-key" onclick="kpP('F')">F</div>
+      <div class="kp-key" onclick="kpP('V')">V</div>
+      <div class="kp-key del" onclick="kpD()">⌫ DEL</div>
+    </div>
+
+    <div class="kp-fb" id="kp-fb"></div>
+
+    <button class="restart-btn" id="restart-btn" onclick="restartGame()">↩ TORNAR A COMENÇAR</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- SUCCESS                            -->
+<!-- ══════════════════════════════════ -->
+<div id="win-screen">
+  <div class="win-outer">
+    <div class="trophy">🏆</div>
+    <div class="win-title">ENHORABONA!</div>
+    <div class="win-msg">
+      Has superat les 5 preguntes.<br>
+      Fes una captura de pantalla i envia-li a l'Eros per a demostrar-li que has arribat fins aquí.<br>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ════════════════════════════════════════
+// CONFIGURATION
+// ════════════════════════════════════════
+//
+// Correct answer = option index (0-based) for each repte:
+// R1: option 4 (index 4) → "Una de 20c i una de 10c" → converts to letter T
+// R2: option 4 (index 4) → "~10.000 fulls"                          → converts to letter E
+// R3: option 1 (index 1) → "84 fulls"                               → converts to letter R
+// R4: option 3 (index 3) → "20"                                     → converts to letter E
+// R5: option 4 (index 4) → "29 quadrats"                            → converts to letter P
+//
+// Scrambled letters: T E R E P  → ordered: R E P T E = "REPTE"
+//
+const CORRECT_IDX = [4, 4, 1, 3, 4];
+// Letter each correct option maps to (scrambled order)
+const LETTERS = ['T', 'E', 'R', 'E', 'P'];
+// The word to type at the end
+const CODE = 'REPTE';
+// Scrambled display order (indices into LETTERS to show)
+// We show them as T E R E P (the order obtained per question)
+const SCRAMBLED_DISPLAY = ['T','E','R','E','P'];
+
+// ════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════
+let selected = [null,null,null,null,null];
+let solved   = [false,false,false,false,false];
+let qAttempts = [0,0,0,0,0]; // wrong attempts per question
+let kpIn     = '';
+let kpAttempts = 0;
+let kpBlocked  = false;
+
+// ════════════════════════════════════════
+// QUESTION LOGIC
+// ════════════════════════════════════════
+function sel(i, idx) {
+  selected[i] = idx;
+  const btns = document.querySelectorAll(`#opts${i} .opt`);
+  btns.forEach((b,j) => {
+    b.classList.remove('selected');
+    if (j === idx) b.classList.add('selected');
+  });
+  document.getElementById(`btn${i}`).disabled = false;
+}
+
+function check(i) {
+  const s = selected[i];
+  if (s === null) return;
+  const opts = document.querySelectorAll(`#opts${i} .opt`);
+  const fb   = document.getElementById(`fb${i}`);
+  opts.forEach(o => o.classList.add('disabled'));
+  document.getElementById(`btn${i}`).disabled = true;
+
+  if (s === CORRECT_IDX[i]) {
+    // Correct!
+    solved[i] = true;
+    opts[s].classList.add('correct');
+    opts[s].classList.remove('selected');
+    document.getElementById(`ico${i}`).textContent = '✅';
+    document.getElementById(`card${i}`).classList.replace('active','solved');
+
+    const letter = LETTERS[i];
+
+    fb.className = 'fb ok';
+    fb.textContent = `✓ Correcte!`;
+
+    updateProg();
+    if (i < 4) {
+      setTimeout(() => {
+        const nx = document.getElementById(`card${i+1}`);
+        nx.classList.remove('locked');
+        nx.classList.add('active');
+        nx.scrollIntoView({behavior:'smooth',block:'center'});
+      }, 700);
+    }
+    if (solved.every(Boolean)) setTimeout(revealKp, 900);
+
+  } else {
+    // Wrong
+    qAttempts[i]++;
+    opts[s].classList.add('wrong-sel');
+    opts[s].classList.remove('selected');
+
+    if (qAttempts[i] >= 3) {
+      // Block this question after 3 wrong attempts
+      setTimeout(() => {
+        opts[s].classList.remove('wrong-sel');
+        // Lock all options permanently
+        opts.forEach(o => o.classList.add('disabled'));
+        document.getElementById(`btn${i}`).disabled = true;
+        fb.className = 'fb err';
+        fb.innerHTML = '✗ Has esgotat els 3 intents. <strong>Hauràs de tornar a començar des del principi.</strong>';
+        // Show restart button inside the card
+        const restartInCard = document.createElement('button');
+        restartInCard.className = 'btn-check';
+        restartInCard.style.cssText = 'margin-top:12px;border-color:rgba(244,63,94,.4);color:var(--acc2);display:block';
+        restartInCard.textContent = '↩ TORNAR A COMENÇAR';
+        restartInCard.onclick = restartGame;
+        document.getElementById(`fb${i}`).after(restartInCard);
+      }, 700);
+    } else {
+      const remaining = 3 - qAttempts[i];
+      setTimeout(() => {
+        opts[s].classList.remove('wrong-sel','disabled');
+        opts.forEach(o => o.classList.remove('disabled'));
+        document.getElementById(`btn${i}`).disabled = false;
+      }, 700);
+      fb.className = 'fb err';
+      const msgs = ['No és correcte, torna-ho a intentar.','Pensa-hi bé...','Gairebé, però no!','La resposta és una altra.'];
+      fb.textContent = `✗ ${msgs[Math.floor(Math.random()*msgs.length)]} (Intent ${qAttempts[i]}/3)`;
+    }
+    selected[i] = null;
+  }
+}
+
+function updateProg() {
+  const d = solved.filter(Boolean).length;
+  document.getElementById('prog-fill').style.width = (d/5*100)+'%';
+  document.getElementById('prog-count').textContent = `${d} / 5`;
+}
+
+function togHint(i) {
+  const h = document.getElementById(`h${i}`);
+  h.style.display = h.style.display === 'block' ? 'none' : 'block';
+}
+
+// ════════════════════════════════════════
+// KEYPAD REVEAL
+// ════════════════════════════════════════
+function revealKp() {
+  const ks = document.getElementById('kp-section');
+  ks.style.display = 'block';
+  ks.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ════════════════════════════════════════
+// KEYPAD INPUT
+// ════════════════════════════════════════
+function updDisp() {
+  for (let i = 0; i < 5; i++) {
+    const s = document.getElementById(`ds${i}`);
+    if (i < kpIn.length) {
+      s.textContent = kpIn[i];
+      s.classList.add('filled');
+      s.classList.remove('err','win');
+    } else {
+      s.textContent = '_';
+      s.classList.remove('filled','err','win');
+    }
+  }
+}
+
+function kpP(l) {
+  if (kpBlocked || kpIn.length >= 5) return;
+  kpIn += l;
+  updDisp();
+  if (kpIn.length === 5) setTimeout(chkCode, 350);
+}
+
+function kpD() {
+  if (kpBlocked) return;
+  kpIn = kpIn.slice(0,-1);
+  updDisp();
+  const f = document.getElementById('kp-fb');
+  f.textContent = '';
+  f.className = 'kp-fb';
+}
+
+function chkCode() {
+  const f = document.getElementById('kp-fb');
+
+  if (kpIn === CODE) {
+    // SUCCESS
+    for (let i = 0; i < 5; i++) document.getElementById(`ds${i}`).classList.add('win');
+    document.getElementById('lock-ico').textContent = '🔓';
+    document.getElementById('lock-ico').classList.add('open');
+    f.className = 'kp-fb ok';
+    f.textContent = '✓ CODI CORRECTE · ACCÉS CONCEDIT';
+    confetti();
+    setTimeout(() => {
+      document.getElementById('win-screen').style.display = 'block';
+      document.getElementById('win-screen').scrollIntoView({behavior:'smooth',block:'center'});
+    }, 1300);
+
+  } else {
+    // Wrong attempt
+    kpAttempts++;
+    // Mark dot as used
+    document.getElementById(`dot${kpAttempts-1}`).classList.add('used');
+
+    for (let i = 0; i < 5; i++) document.getElementById(`ds${i}`).classList.add('err');
+    f.className = 'kp-fb err';
+
+    const remaining = 3 - kpAttempts;
+
+    if (kpAttempts >= 3) {
+      // BLOCK
+      kpBlocked = true;
+      f.textContent = '✗ CODI INCORRECTE · CANDAU BLOQUEJAT';
+      setTimeout(() => {
+        lockKeypad();
+      }, 800);
+    } else {
+      f.textContent = `✗ CODI INCORRECTE · Et queden ${remaining} intent${remaining===1?'':'s'}`;
+      setTimeout(() => {
+        kpIn = '';
+        updDisp();
+        f.textContent = '';
+        f.className = 'kp-fb';
+      }, 1800);
+    }
+  }
+}
+
+function lockKeypad() {
+  // Disable all keys
+  document.querySelectorAll('.kp-key').forEach(k => k.classList.add('disabled-key'));
+  // Show blocked message
+  document.getElementById('blocked-msg').style.display = 'block';
+  // Show restart button
+  document.getElementById('restart-btn').style.display = 'inline-block';
+  // Gray out display
+  for (let i = 0; i < 5; i++) {
+    const s = document.getElementById(`ds${i}`);
+    s.textContent = '🔴';
+    s.classList.remove('filled','win');
+    s.classList.add('err');
+  }
+  document.getElementById('lock-ico').textContent = '🔒';
+  document.getElementById('lock-ico').style.filter = 'drop-shadow(0 0 12px rgba(244,63,94,.6))';
+}
+
+function restartGame() {
+  // Reset all state
+  selected   = [null,null,null,null,null];
+  solved     = [false,false,false,false,false];
+  qAttempts  = [0,0,0,0,0];
+  kpIn       = '';
+  kpAttempts = 0;
+  kpBlocked  = false;
+
+  // Reset progress
+  updateProg();
+
+  // Reset keypad section
+  document.getElementById('kp-section').style.display = 'none';
+  document.getElementById('blocked-msg').style.display = 'none';
+  document.getElementById('restart-btn').style.display = 'none';
+  document.getElementById('kp-fb').textContent = '';
+  document.getElementById('kp-fb').className = 'kp-fb';
+  document.getElementById('lock-ico').textContent = '🔒';
+  document.getElementById('lock-ico').style.filter = '';
+  document.getElementById('lock-ico').classList.remove('open');
+  for (let i = 0; i < 5; i++) {
+    const s = document.getElementById(`ds${i}`);
+    s.textContent = '_';
+    s.className = 'ds';
+  }
+  document.querySelectorAll('.kp-key').forEach(k => k.classList.remove('disabled-key'));
+  // Reset dots
+  for (let i = 0; i < 3; i++) document.getElementById(`dot${i}`).classList.remove('used');
+
+  // Reset cards
+  for (let i = 0; i < 5; i++) {
+    const card = document.getElementById(`card${i}`);
+    card.className = 'card' + (i===0?' active':' locked');
+    document.getElementById(`ico${i}`).textContent = i===0?'🔓':'🔒';
+    document.getElementById(`fb${i}`).textContent = '';
+    document.getElementById(`fb${i}`).className = 'fb';
+    // Reset options
+    const opts = document.querySelectorAll(`#opts${i} .opt`);
+    opts.forEach(o => {
+      o.className = 'opt';
+    });
+    document.getElementById(`btn${i}`).disabled = true;
+    // Hide hints
+    document.getElementById(`h${i}`).style.display = 'none';
+    // Remove any dynamically added restart buttons inside cards
+    const inCardRestart = document.getElementById(`card${i}`).querySelector('.btn-check[style*="acc2"]');
+    if (inCardRestart) inCardRestart.remove();
+  }
+
+  // Reset win screen
+  document.getElementById('win-screen').style.display = 'none';
+
+  // Scroll to top
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Keyboard support
+document.addEventListener('keydown', e => {
+  if (document.getElementById('kp-section').style.display !== 'block') return;
+  if (kpBlocked) return;
+  const l = e.key.toUpperCase();
+  if ('MRSAL ENOPITCUDFV'.includes(l) && l.length === 1 && l !== ' ') kpP(l);
+  if (e.key === 'Backspace') kpD();
+});
+
+// ════════════════════════════════════════
+// CONFETTI
+// ════════════════════════════════════════
+function confetti() {
+  const c = document.getElementById('ptcl');
+  const cols = ['#c084fc','#34d399','#f43f5e','#fbbf24','#60a5fa','#f9a8d4'];
+  for (let i = 0; i < 120; i++) {
+    const p = document.createElement('div');
+    p.className = 'p';
+    const sz = Math.random()*12+4;
+    p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:-12px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${Math.random()*2+2.5}s;animation-delay:${Math.random()*2}s;border-radius:${Math.random()>.5?'50%':'3px'};`;
+    c.appendChild(p);
+    setTimeout(() => p.remove(), 6000);
+  }
+}
+</script>
+</body>
+</html>
